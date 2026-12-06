@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nbrain-sarif-security-scanner"
+version = "1.0.0"
+description = "OASIS SARIF 2.1.0 GitHub Code Scanning Linter & Pre-Commit Hook detecting Trojan Source Arabic Bidi CVEs, IEEE-754 VAT float bugs, 4KB Android ELF binaries & unscrubbed DICOM PHI by NBrain"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Eng. Nadeem Mohamed Badr El-Din", email = "support@nbra.in"}]
+
+[project.scripts]
+nbrain-sarif-scan = "nbrain_sarif.scanner:main"
+
+[tool.setuptools.packages.find]
+include = ["nbrain_sarif*"]

@@ -1,0 +1,6 @@
+- id: nbrain-mena-security-scan
+  name: NBrain Trojan Bidi, Monetary Float, DICOM PHI & Android 16KB Scanner
+  description: Blocks Trojan Source Arabic Bidi CVEs, float() VAT rounding bugs, 4KB Android .so files, and unscrubbed DICOM PHI.
+  entry: nbrain-sarif-scan --fail-on-findings
+  language: python
+  pass_filenames: false

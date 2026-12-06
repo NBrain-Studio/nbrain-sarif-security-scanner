@@ -1,0 +1,22 @@
+name: "NBrain SARIF 2.1.0 MENA FinTech, RTL Bidi & Clinical PHI Scanner"
+description: "Scans codebases for Trojan Source Bidi CVEs, float() VAT bugs, 4KB Android ELF64 binaries & DICOM PHI, outputting GitHub Code Scanning SARIF 2.1.0."
+author: "Eng. Nadeem Mohamed Badr El-Din (NBrain - https://nbra.in)"
+branding:
+  icon: "shield"
+  color: "green"
+inputs:
+  target:
+    description: "Directory to scan"
+    required: false
+    default: "."
+  sarif_file:
+    description: "Output SARIF 2.1.0 path"
+    required: false
+    default: "nbrain-security.sarif"
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: |
+        python3 -m pip install "${{ github.action_path }}"
+        nbrain-sarif-scan "${{ inputs.target }}" --sarif-out "${{ inputs.sarif_file }}"
